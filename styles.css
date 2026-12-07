@@ -577,21 +577,93 @@ main > :is(section, .next):nth-child(even):not(.tone-night, .tone-blue, .tone-gr
 .run-when { color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .runs .partners { grid-column: 6 / -1; margin-top: 8px; }
 
-/* Team: one wide row per person */
-.crew { padding: clamp(56px, 9vh, 104px) 0 clamp(80px, 13vh, 150px); }
-.crew-list { border-top: 1px solid var(--ink); }
-.crew-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px var(--gutter); padding: clamp(28px, 5vh, 48px) 0; border-bottom: 1px solid var(--rule); align-items: start; }
-.crew-profile { grid-column: 1 / span 3; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.crew-ph { position: relative; min-width: 0; width: 100%; aspect-ratio: 4 / 5; }
-.crew-ph .ph-img { position: absolute; inset: 0; height: 100%; }
-.crew-n { color: var(--ink-3); margin-bottom: 10px; font-variant-numeric: tabular-nums; }
-.crew-bio { grid-column: 5 / -1; min-width: 0; color: var(--ink-2); }
-:root .crew-row .crew-bio { text-align: left; justify-self: stretch; }
-.crew-bio > p + p { margin-top: 16px; }
-.crew-story { margin-top: 20px; border-top: 1px solid var(--rule); text-align: left; }
-.crew-story-title { margin: 16px 0 12px; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.4; }
-.crew-story-copy { padding-bottom: 8px; line-height: 1.6; }
-.crew-story-copy p + p { margin-top: 16px; }
+/* Team page */
+.page-hero.team-hero {
+  padding: calc(var(--nav-h) + clamp(38px, 8vw, 108px)) 0 clamp(36px, 6vw, 76px);
+}
+.team-hero .team-location {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+.team-hero .page-lede {
+  max-width: 42ch;
+  padding-bottom: 0;
+  text-align: left;
+  justify-self: start;
+}
+.crew, .team-practice {
+  padding: clamp(40px, 6vw, 88px) 0;
+  border-top: 1px solid var(--rule);
+}
+.crew-heading { margin-bottom: clamp(24px, 3vw, 40px); }
+.crew-grid {
+  display: grid;
+  gap: clamp(16px, 2vw, 30px);
+}
+.crew-founders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.crew-studio { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.crew-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.crew-studio .crew-card { background: #F5F3EF; }
+.crew-founders .crew-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.crew-portrait {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-3);
+}
+.crew-studio .crew-portrait { aspect-ratio: 6 / 5; }
+.crew-portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.crew-content { padding: clamp(18px, 2vw, 30px); }
+.crew-content .role { margin: 7px 0 14px; }
+.crew-content > p:not(.role), .team-practice-grid p {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.crew-content > p + p:not(.role) { margin-top: 12px; }
+.crew-content a { text-decoration: underline; text-underline-offset: .16em; }
+.crew-content a:hover { color: var(--blue-ink); }
+.team-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 60px);
+  margin-bottom: 28px;
+}
+.team-practice-grid li { border-top: 1px solid var(--rule); padding-top: 16px; }
+.team-practice-grid p { margin-top: 8px; max-width: 36ch; }
+
+@media (min-width: 901px) {
+  .team-hero .page-title { grid-column: 1 / span 6; }
+  .team-hero .page-lede { grid-column: 8 / -1; }
+}
+@media (max-width: 1050px) {
+  .crew-studio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 641px) and (max-width: 1050px) {
+  .crew-studio .crew-portrait { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 900px) {
+  .crew-founders .crew-card { grid-template-columns: 1fr; }
+  .crew-founders .crew-portrait { aspect-ratio: 6 / 5; }
+}
+@media (max-width: 640px) {
+  .crew-grid, .team-practice-grid { grid-template-columns: 1fr; }
+  .crew-founders .crew-portrait, .crew-studio .crew-portrait { aspect-ratio: 4 / 3; }
+}
 
 /* Contact: what happens next, beside a dark form card */
 .reach { padding: clamp(56px, 9vh, 104px) 0 clamp(80px, 13vh, 150px); }
@@ -713,8 +785,6 @@ html[data-cursor="frame"] .cur-lbl { color: var(--fc); font-weight: 500; }
   .case-n { grid-column: 1 / -1; }
   .case-title, .case-body .body-l, .case-body .spec, .case-body .note { grid-column: 1 / -1; }
   .reach-side, .reach-card.contact { grid-column: 1 / -1; position: static; }
-  .crew-profile { grid-column: 1 / span 4; }
-  .crew-bio { grid-column: 5 / -1; }
   .page-lede { margin-top: 24px; }
   .next-title { grid-column: 1 / span 10; }
   .aud-list i { grid-row: 1; }
@@ -753,7 +823,7 @@ html[data-cursor="frame"] .cur-lbl { color: var(--fc); font-weight: 500; }
 
   /* one vertical rhythm for every section */
   .statement { padding: var(--sp) 0; }
-  .services, .projects, .community, .team, .process, .cases, .crew, .reach { padding-bottom: var(--sp); }
+  .services, .projects, .community, .team, .process, .cases, .reach { padding-bottom: var(--sp); }
   .projects, .gallery, .audience, .team, .contact, .svc, .who, .roster, .runs, .process { padding-top: var(--sp); }
   .gallery-sec { padding-bottom: 48px; }
   .audience, .svc, .who, .roster, .runs, .contact { padding-bottom: var(--sp); }
@@ -866,12 +936,6 @@ html[data-cursor="frame"] .cur-lbl { color: var(--fc); font-weight: 500; }
   /* Community page */
   .run-list li { padding: 18px 0; gap: 4px; }
 
-  /* Team page */
-  .crew-row { padding: 24px 0 28px; row-gap: 16px; }
-  .crew-profile { grid-column: 1 / -1; }
-  .crew-ph { max-width: 220px; }
-  .crew-bio { grid-column: 1 / -1; }
-
   /* Contact page */
   .reach-grid { row-gap: 48px; }
   .reach-card.contact { padding: 24px 20px 28px; margin: 0 calc(var(--gutter) * -.5); }
@@ -964,10 +1028,9 @@ html[data-cursor="frame"] .cur-lbl { color: var(--fc); font-weight: 500; }
 .tone-night .orn { color: var(--on-night-2); }
 @media (max-width: 640px) { .orn { font-size: 10px; bottom: calc(100% + 12px); } }
 
-/* Right-column text set flush right (2026-10-23): the inner pages' intro lines, Community's intro and the Team bios,
-   while they sit in the right-hand column. Lists, forms and cards stay flush left. */
+/* Align page and Community intro copy with the right edge on wide screens. */
 @media (min-width: 901px) {
-  :root :is(.page-lede, .gallery-head .body-l, .crew-bio) { text-align: right; justify-self: end; }
+  .page-hero:not(.team-hero) .page-lede, .gallery-head .body-l { text-align: right; justify-self: end; }
 }
 
 /* ---------- Partner board (board.js), Oct 2026 ----------
